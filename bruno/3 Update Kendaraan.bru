@@ -1,0 +1,25 @@
+meta {
+  name: 3 Update Kendaraan
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/kendaraan/{{kendaraan_id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nama": "Toyota Avanza",
+    "jenis": "Mobil",
+    "plat_nomor": "B 1234 XYZ",
+    "harga_sewa_per_hari": 400000,
+    "tersedia": false
+  }
+}
+
+assert {
+  res.status: eq 200
+}

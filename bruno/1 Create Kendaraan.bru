@@ -1,0 +1,29 @@
+meta {
+  name: 1 Create Kendaraan
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/kendaraan
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nama": "Toyota Avanza",
+    "jenis": "Mobil",
+    "plat_nomor": "B 1234 XYZ",
+    "harga_sewa_per_hari": 350000,
+    "tersedia": true
+  }
+}
+
+vars:post-response {
+  kendaraan_id: res.body.id
+}
+
+assert {
+  res.status: eq 201
+}

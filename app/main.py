@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from app.api.v1.router import api_router
+from app.core.database import Base, engine
+
+Base.metadata.create_all(engine)
 
 app = FastAPI(title="API Penyewaan Kendaraan (MySQL + MongoDB)")
 

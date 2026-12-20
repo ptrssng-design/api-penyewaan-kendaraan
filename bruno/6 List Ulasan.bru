@@ -1,0 +1,15 @@
+meta {
+  name: 6 List Ulasan
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{base_url}}/ulasan
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

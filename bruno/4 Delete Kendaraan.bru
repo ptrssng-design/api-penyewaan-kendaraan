@@ -1,0 +1,15 @@
+meta {
+  name: 4 Delete Kendaraan
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/kendaraan/{{kendaraan_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

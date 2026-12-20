@@ -1,0 +1,15 @@
+meta {
+  name: 2 List Kendaraan
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/kendaraan
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

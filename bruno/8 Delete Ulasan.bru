@@ -1,0 +1,15 @@
+meta {
+  name: 8 Delete Ulasan
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{base_url}}/ulasan/{{ulasan_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

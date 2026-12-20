@@ -1,0 +1,28 @@
+meta {
+  name: 5 Create Ulasan
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/ulasan
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "kendaraan_id": 1,
+    "nama_penyewa": "Budi",
+    "rating": 5,
+    "komentar": "Mobil bersih dan nyaman"
+  }
+}
+
+vars:post-response {
+  ulasan_id: res.body.id
+}
+
+assert {
+  res.status: eq 201
+}
