@@ -1,13 +1,15 @@
-from sqlalchemy import Boolean, Column, Integer, String
+from sqlalchemy import Column, Integer, SmallInteger, String
 from app.core.database import Base
 
 
 class Kendaraan(Base):
     __tablename__ = "kendaraan"
 
-    id = Column(Integer, primary_key=True)
-    nama = Column(String(100), nullable=False)
-    jenis = Column(String(50), nullable=False)
-    plat_nomor = Column(String(15), nullable=False, unique=True)
-    harga_sewa_per_hari = Column(Integer, nullable=False)
-    tersedia = Column(Boolean, nullable=False, default=True)
+    id_kendaraan = Column(Integer, primary_key=True, autoincrement=True)
+    id_kategori = Column(Integer, nullable=False)
+    nomor_polisi = Column(String(15), nullable=False, unique=True)
+    merek = Column(String(50), nullable=False)
+    model = Column(String(50), nullable=False)
+    tahun = Column(SmallInteger, nullable=False)
+    warna = Column(String(30), nullable=False)
+    status_kendaraan = Column(String(20), nullable=False, default="tersedia")

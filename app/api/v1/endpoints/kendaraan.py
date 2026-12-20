@@ -19,8 +19,12 @@ def get_or_404(kendaraan_id: int, db: Session = Depends(get_db)):
 def create_kendaraan(data: KendaraanInput, db: Session = Depends(get_db)):
     try:
         return repo.create(db, data)
-    except IntegrityError:
-        raise HTTPException(409, "Plat nomor sudah terdaftar")
+    except IntegrityError as e:
+        db.rollback()
+        err_msg = str(e.orig).lower()
+        if "duplicate" in err_msg:
+            raise HTTPException(409, "Nomor polisi sudah terdaftar")
+        raise HTTPException(400, "ID kategori tidak ditemukan atau data tidak valid")
 
 
 @router.get("", response_model=list[KendaraanResponse])
@@ -32,8 +36,12 @@ def list_kendaraan(db: Session = Depends(get_db)):
 def update_kendaraan(data: KendaraanInput, kendaraan=Depends(get_or_404), db: Session = Depends(get_db)):
     try:
         return repo.update(db, kendaraan, data)
-    except IntegrityError:
-        raise HTTPException(409, "Plat nomor sudah terdaftar")
+    except IntegrityError as e:
+        db.rollback()
+        err_msg = str(e.orig).lower()
+        if "duplicate" in err_msg:
+            raise HTTPException(409, "Nomor polisi sudah terdaftar")
+        raise HTTPException(400, "ID kategori tidak ditemukan atau data tidak valid")
 
 
 @router.delete("/{kendaraan_id}")

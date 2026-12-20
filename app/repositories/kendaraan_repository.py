@@ -15,6 +15,7 @@ def create(db: Session, data: KendaraanInput):
     kendaraan = Kendaraan(**data.model_dump())
     db.add(kendaraan)
     db.commit()
+    db.refresh(kendaraan)
     return kendaraan
 
 
@@ -22,6 +23,7 @@ def update(db: Session, kendaraan: Kendaraan, data: KendaraanInput):
     for field, value in data.model_dump().items():
         setattr(kendaraan, field, value)
     db.commit()
+    db.refresh(kendaraan)
     return kendaraan
 
 
