@@ -12,16 +12,18 @@ post {
 
 body:json {
   {
-    "nama": "Toyota Avanza",
-    "jenis": "Mobil",
-    "plat_nomor": "B 1234 XYZ",
-    "harga_sewa_per_hari": 350000,
-    "tersedia": true
+    "id_kategori": 1,
+    "nomor_polisi": "B 1234 XYZ",
+    "merek": "Toyota",
+    "model": "Avanza",
+    "tahun": 2022,
+    "warna": "Hitam",
+    "status_kendaraan": "tersedia"
   }
 }
 
 vars:post-response {
-  kendaraan_id: res.body.id
+  kendaraan_id: res.body.id_kendaraan
 }
 
 assert {
